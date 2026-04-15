@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Alam Kuningan - Jawa Barat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #059669;
+            --primary-dark: #047857;
+            --primary-light: #d1fae5;
+            --accent: #f59e0b;
+            --bg: #f0fdf4;
+            --surface: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6b7280;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+            --radius: 16px;
+            --danger: #ef4444;
+            --danger-light: #fef2f2;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(5,150,105,0.1);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+        .nav-content {
+            max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--primary); }
+        .nav-logo svg { width: 36px; height: 36px; }
+        .nav-logo span { font-weight: 800; font-size: 1.2rem; }
+        .nav-stats { display: flex; align-items: center; gap: 12px; }
+        .stat-badge {
+            display: flex; align-items: center; gap: 6px;
+            background: var(--primary-light); color: var(--primary-dark);
+            padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .admin-btn {
+            display: flex; align-items: center; gap: 6px;
+            background: var(--text); color: #fff;
+            padding: 8px 16px; border-radius: 12px; border: none;
+            font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .admin-btn:hover { background: #333; transform: scale(1.05); }
+        .admin-btn.logged-in { background: var(--primary); }
+
+        /* Hero */
+        .hero {
+            position: relative; height: 520px; display: flex;
+            align-items: center; justify-content: center; text-align: center;
+            overflow: hidden; margin-top: 60px;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, #059669 0%, #047857 30%, #065f46 70%, #064e3b 100%);
+            z-index: 0;
+        }
+        .hero-bg::before {
+            content: ''; position: absolute; inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .hero-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+            background: linear-gradient(to top, var(--bg), transparent); z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; padding: 0 24px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 8px 20px; border-radius: 30px; color: #fff;
+            font-size: 0.85rem; font-weight: 500; margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .hero h1 {
+            font-size: 3.2rem; font-weight: 800; color: #fff;
+            line-height: 1.15; margin-bottom: 16px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero h1 span {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.1rem; color: rgba(255,255,255,0.85);
+            max-width: 600px; margin: 0 auto 30px; line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .hero-search {
+            display: flex; max-width: 520px; margin: 0 auto;
+            background: rgba(255,255,255,0.15); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 16px; overflow: hidden;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .hero-search input {
+            flex: 1; padding: 16px 24px; background: transparent;
+            border: none; outline: none; color: #fff; font-size: 1rem; font-family: inherit;
+        }
+        .hero-search input::placeholder { color: rgba(255,255,255,0.6); }
+        .hero-search button {
+            padding: 16px 28px; background: var(--accent); border: none;
+            color: #fff; font-weight: 700; font-size: 0.95rem;
+            cursor: pointer; font-family: inherit; transition: background 0.2s;
+        }
+        .hero-search button:hover { background: #d97706; }
+
+        .float-shape { position: absolute; border-radius: 50%; opacity: 0.08; background: #fff; z-index: 0; }
+        .float-shape:nth-child(1) { width: 300px; height: 300px; top: -100px; right: -50px; animation: float 8s ease-in-out infinite; }
+        .float-shape:nth-child(2) { width: 200px; height: 200px; bottom: 50px; left: -30px; animation: float 6s ease-in-out infinite reverse; }
+        .float-shape:nth-child(3) { width: 150px; height: 150px; top: 40%; left: 10%; animation: float 10s ease-in-out infinite; }
+
+        /* Filter */
+        .filter-section {
+            max-width: 1280px; margin: -20px auto 30px;
+            padding: 0 24px; position: relative; z-index: 5;
+        }
+        .filter-bar {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            background: var(--surface); padding: 16px 20px;
+            border-radius: var(--radius); box-shadow: var(--shadow);
+        }
+        .filter-label { font-weight: 700; font-size: 0.9rem; color: var(--text); margin-right: 8px; white-space: nowrap; }
+        .filter-btn {
+            padding: 8px 18px; border: 2px solid #e5e7eb; background: transparent;
+            border-radius: 25px; font-size: 0.85rem; font-weight: 600;
+            color: var(--text-light); cursor: pointer; transition: all 0.25s ease;
+            font-family: inherit; white-space: nowrap;
+        }
+        .filter-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Main Content */
+        .main-content { max-width: 1280px; margin: 0 auto; padding: 0 24px 60px; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .section-title { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+        .result-count { font-size: 0.9rem; color: var(--text-light); font-weight: 500; }
+
+        /* Card Grid */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+
+        /* Tourism Card */
+        .tourism-card {
+            background: var(--surface); border-radius: var(--radius);
+            overflow: hidden; box-shadow: var(--shadow); transition: all 0.35s ease;
+            cursor: pointer; position: relative;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .tourism-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .card-image { position: relative; height: 220px; overflow: hidden; }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .tourism-card:hover .card-image img { transform: scale(1.08); }
+        .card-image-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%); }
+        .card-category {
+            position: absolute; top: 14px; left: 14px;
+            padding: 5px 14px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .cat-air-terjun { background: #3b82f6; color: #fff; }
+        .cat-situ { background: #8b5cf6; color: #fff; }
+        .cat-gunung { background: #ef4444; color: #fff; }
+        .cat-pemandian { background: #f59e0b; color: #fff; }
+        .cat-perkebunan { background: #059669; color: #fff; }
+        .card-favorite {
+            position: absolute; top: 14px; right: 14px;
+            width: 36px; height: 36px; border-radius: 50%;
+            background: rgba(255,255,255,0.9); backdrop-filter: blur(4px);
+            border: none; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all 0.25s ease; z-index: 2;
+        }
+        .card-favorite:hover { background: #fff; transform: scale(1.1); }
+        .card-favorite.active svg { fill: #ef4444; color: #ef4444; }
+        .card-rating {
+            position: absolute; bottom: 14px; right: 14px;
+            display: flex; align-items: center; gap: 4px;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+            padding: 4px 10px; border-radius: 10px; color: #fff;
+            font-size: 0.8rem; font-weight: 600; z-index: 2;
+        }
+        .card-rating svg { fill: #fbbf24; width: 14px; height: 14px; }
+        .card-body { padding: 20px; }
+        .card-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+        .card-location {
+            display: flex; align-items: center; gap: 4px;
+            color: var(--text-light); font-size: 0.85rem; margin-bottom: 12px;
+        }
+        .card-location svg { width: 14px; height: 14px; flex-shrink: 0; }
+        .card-description {
+            font-size: 0.88rem; color: var(--text-light); line-height: 1.6;
+            margin-bottom: 16px; display: -webkit-box;
+            -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+        .card-tag {
+            padding: 4px 10px; background: var(--primary-light);
+            color: var(--primary-dark); border-radius: 8px;
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .card-footer {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-top: 14px; border-top: 1px solid #f3f4f6;
+        }
+        .card-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+        .card-price small { font-weight: 400; color: var(--text-light); font-size: 0.78rem; }
+        .card-btn {
+            padding: 8px 18px; background: var(--primary); color: #fff;
+            border: none; border-radius: 10px; font-size: 0.82rem;
+            font-weight: 600; cursor: pointer; transition: all 0.25s ease; font-family: inherit;
+        }
+        .card-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px); z-index: 2000; display: none;
+            align-items: center; justify-content: center; padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: var(--surface); border-radius: 20px;
+            max-width: 700px; width: 100%; max-height: 90vh;
+            overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+        }
+        .modal-image { position: relative; height: 300px; overflow: hidden; }
+        .modal-image img { width: 100%; height: 100%; object-fit: cover; }
+        .modal-image-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%); }
+        .modal-close {
+            position: absolute; top: 16px; right: 16px;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(255,255,255,0.9); border: none;
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 1.2rem; z-index: 5; transition: all 0.2s;
+        }
+        .modal-close:hover { background: #fff; transform: scale(1.1); }
+        .modal-body { padding: 28px; }
+        .modal-category {
+            display: inline-block; padding: 4px 14px; border-radius: 15px;
+            font-size: 0.78rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;
+        }
+        .modal-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+        .modal-location {
+            display: flex; align-items: center; gap: 6px;
+            color: var(--text-light); font-size: 0.95rem; margin-bottom: 20px;
+        }
+        .modal-description { font-size: 0.95rem; color: var(--text-light); line-height: 1.8; margin-bottom: 24px; }
+        .modal-info-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 14px; margin-bottom: 24px;
+        }
+        .modal-info-item { background: var(--bg); padding: 16px; border-radius: 12px; text-align: center; }
+        .modal-info-item .icon { font-size: 1.4rem; margin-bottom: 6px; }
+        .modal-info-item .label { font-size: 0.78rem; color: var(--text-light); font-weight: 500; }
+        .modal-info-item .value { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+        .modal-facilities { margin-bottom: 24px; }
+        .modal-facilities h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+        .facility-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .facility-item {
+            display: flex; align-items: center; gap: 6px;
+            padding: 6px 14px; background: var(--primary-light);
+            border-radius: 20px; font-size: 0.82rem; font-weight: 500; color: var(--primary-dark);
+        }
+        .modal-action { display: flex; gap: 12px; }
+        .btn-primary {
+            flex: 1; padding: 14px 24px; background: var(--primary); color: #fff;
+            border: none; border-radius: 12px; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; font-family: inherit; transition: all 0.2s;
+        }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-secondary {
+            padding: 14px 24px; background: transparent; color: var(--primary);
+            border: 2px solid var(--primary); border-radius: 12px;
+            font-size: 0.95rem; font-weight: 700; cursor: pointer;
+            font-family: inherit; transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: var(--primary-light); }
+
+        /* No Results */
+        .no-results { text-align: center; padding: 60px 20px; display: none; }
+        .no-results.visible { display: block; }
+        .no-results svg { width: 80px; height: 80px; color: #d1d5db; margin-bottom: 16px; }
+        .no-results h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+        .no-results p { color: var(--text-light); font-size: 0.95rem; }
+
+        /* Footer */
+        .footer { background: #064e3b; color: rgba(255,255,255,0.8); padding: 40px 24px; text-align: center; }
+        .footer-content { max-width: 1280px; margin: 0 auto; }
+        .footer h3 { color: #fff; font-size: 1.3rem; margin-bottom: 8px; }
+        .footer p { font-size: 0.9rem; margin-bottom: 20px; }
+        .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+        .footer-links a:hover { color: #fff; }
+
+        .scroll-top {
+            position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--primary); color: #fff; border: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 16px rgba(5,150,105,0.4); z-index: 999;
+            opacity: 0; transform: translateY(20px); transition: all 0.3s ease;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+        /* =================== ADMIN STYLES =================== */
+        .admin-panel {
+            display: none;
+            max-width: 1280px;
+            margin: 80px auto 40px;
+            padding: 24px;
+        }
+        .admin-panel.active { display: block; }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .admin-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .admin-header h2 span {
+            color: var(--primary);
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-admin {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-add:hover { background: var(--primary-dark); transform: scale(1.03); }
+
+        .btn-logout {
+            background: var(--danger);
+            color: #fff;
+        }
+        .btn-logout:hover { background: #dc2626; transform: scale(1.03); }
+
+        .btn-view-site {
+            background: var(--surface);
+            color: var(--text);
+            border: 2px solid #e5e7eb;
+        }
+        .btn-view-site:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* Admin Stats */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 30px;
+        }
+
+        .admin-stat-card {
+            background: var(--surface);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .admin-stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .admin-stat-icon.green { background: var(--primary-light); }
+        .admin-stat-icon.blue { background: #dbeafe; }
+        .admin-stat-icon.purple { background: #ede9fe; }
+        .admin-stat-icon.amber { background: #fef3c7; }
+
+        .admin-stat-info h4 { font-size: 1.5rem; font-weight: 800; color: var(--text); }
+        .admin-stat-info p { font-size: 0.82rem; color: var(--text-light); font-weight: 500; }
+
+        /* Admin Table */
+        .admin-table-wrapper {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .admin-table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid #f3f4f6;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .admin-table-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .admin-table-search {
+            padding: 8px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            width: 250px;
+            transition: border-color 0.2s;
+        }
+        .admin-table-search:focus { border-color: var(--primary); }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: #f9fafb;
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            border-bottom: 2px solid #f3f4f6;
+        }
+
+        .admin-table td {
+            padding: 14px 20px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #f9fafb;
+            vertical-align: middle;
+        }
+
+        .admin-table tbody tr { transition: background 0.15s; }
+        .admin-table tbody tr:hover { background: #f9fafb; }
+
+        .table-thumb {
+            width: 60px;
+            height: 45px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #f3f4f6;
+        }
+
+        .table-name {
+            font-weight: 700;
+            color: var(--text);
+            max-width: 200px;
+        }
+
+        .table-cat {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-edit, .btn-delete, .btn-duplicate {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .btn-edit {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+        .btn-edit:hover { background: #bfdbfe; }
+
+        .btn-delete {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+        .btn-delete:hover { background: #fee2e2; }
+
+        .btn-duplicate {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .btn-duplicate:hover { background: #fde68a; }
+
+        .table-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+
+        /* Admin Form Modal */
+        .form-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 3000;
+            display: none;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .form-modal.active { display: flex; }
+
+        .form-content {
+            background: var(--surface);
+            border-radius: 20px;
+            max-width: 720px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .form-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 28px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .form-header h3 { font-size: 1.3rem; font-weight: 800; }
+
+        .form-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .form-close:hover { background: #e5e7eb; }
+
+        .form-body { padding: 28px; }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.2s;
+            color: var(--text);
+            background: #fff;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 100px; }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group .hint {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .image-preview {
+            margin-top: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            max-height: 200px;
+            display: none;
+        }
+        .image-preview img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .image-preview.active { display: block; }
+
+        .form-footer {
+            display: flex;
+            gap: 12px;
+            padding: 20px 28px;
+            border-top: 1px solid #f3f4f6;
+            background: #f9fafb;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .form-footer .btn-save {
+            flex: 1;
+            padding: 12px 24px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .form-footer .btn-save:hover { background: var(--primary-dark); }
+
+        .form-footer .btn-cancel {
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .form-footer .btn-cancel:hover { border-color: var(--text); color: var(--text); }
+
+        .tags-input-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 10px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            min-height: 44px;
+            align-items: center;
+            cursor: text;
+            transition: border-color 0.2s;
+        }
+        .tags-input-wrapper:focus-within { border-color: var(--primary); }
+
+        .tags-input-wrapper .tag-chip {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tags-input-wrapper .tag-remove {
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            color: var(--primary-dark);
+            opacity: 0.7;
+        }
+        .tags-input-wrapper .tag-remove:hover { opacity: 1; }
+
+        .tags-input-wrapper input {
+            border: none;
+            outline: none;
+            font-size: 0.88rem;
+            font-family: inherit;
+            flex: 1;
+            min-width: 100px;
+            padding: 2px 4px;
+        }
+
+        /* Login Modal */
+        .login-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-modal.active { display: flex; }
+
+        .login-box {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+            text-align: center;
+        }
+
+        .login-box .login-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+
+        .login-box h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+        .login-box p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 24px; }
+
+        .login-box .form-group { text-align: left; }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-top: 8px;
+            display: none;
+        }
+        .login-error.visible { display: block; }
+
+        .login-box .btn-login {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+        .login-box .btn-login:hover { background: var(--primary-dark); }
+
+        .login-box .btn-close-login {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f3f4f6;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            z-index: 5000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 14px 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            animation: slideInRight 0.3s ease;
+            min-width: 280px;
+        }
+
+        .toast.success { border-left: 4px solid var(--primary); }
+        .toast.error { border-left: 4px solid var(--danger); }
+        .toast.warning { border-left: 4px solid var(--warning); }
+
+        .toast-icon { font-size: 1.2rem; }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+
+        .toast.removing { animation: slideOutRight 0.3s ease forwards; }
+
+        /* Sort dropdown */
+        .sort-wrapper { position: relative; }
+        .sort-btn {
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 16px; border: 2px solid #e5e7eb;
+            background: transparent; border-radius: 10px;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--text-light); cursor: pointer; font-family: inherit;
+            transition: all 0.2s;
+        }
+        .sort-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .sort-dropdown {
+            position: absolute; top: calc(100% + 6px); right: 0;
+            background: var(--surface); border-radius: 12px;
+            box-shadow: var(--shadow-lg); min-width: 180px;
+            overflow: hidden; display: none; z-index: 100;
+        }
+        .sort-dropdown.active { display: block; animation: fadeInDown 0.2s ease; }
+        .sort-option {
+            padding: 12px 18px; font-size: 0.85rem; font-weight: 500;
+            cursor: pointer; transition: background 0.15s; border: none;
+            background: transparent; width: 100%; text-align: left;
+            font-family: inherit; color: var(--text);
+        }
+        .sort-option:hover { background: var(--primary-light); color: var(--primary-dark); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero { height: 440px; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 0.95rem; }
+            .card-grid { grid-template-columns: 1fr; }
+            .nav-stats { display: none; }
+            .filter-bar { padding: 12px 14px; gap: 8px; }
+            .filter-label { display: none; }
+            .modal { max-height: 95vh; border-radius: 16px; }
+            .modal-image { height: 220px; }
+            .modal-body { padding: 20px; }
+            .modal-title { font-size: 1.4rem; }
+            .modal-action { flex-direction: column; }
+            .form-row { grid-template-columns: 1fr; }
+            .admin-header { flex-direction: column; align-items: flex-start; }
+            .admin-stats { grid-template-columns: 1fr 1fr; }
+            .admin-table { font-size: 0.82rem; }
+            .admin-table th, .admin-table td { padding: 10px 12px; }
+            .table-thumb { width: 45px; height: 35px; }
+            .table-actions { flex-direction: column; gap: 4px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.7rem; }
+            .hero-search { flex-direction: column; border-radius: 12px; }
+            .hero-search button { border-radius: 0 0 12px 12px; }
+            .admin-stats { grid-template-columns: 1fr; }
+        }
+
+        /* Confirm Dialog */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .confirm-overlay.active { display: flex; }
+
+        .confirm-box {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: scaleIn 0.3s ease;
+        }
+
+        .confirm-box .confirm-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--danger-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.5rem;
+        }
+
+        .confirm-box h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+        .confirm-box p { font-size: 0.9rem; color: var(--text-light); margin-bottom: 24px; }
+
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .confirm-actions .btn-confirm-yes {
+            flex: 1;
+            padding: 10px 20px;
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .confirm-actions .btn-confirm-yes:hover { background: #dc2626; }
+
+        .confirm-actions .btn-confirm-no {
+            flex: 1;
+            padding: 10px 20px;
+            background: #f3f4f6;
+            color: var(--text);
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+        .confirm-actions .btn-confirm-no:hover { background: #e5e7eb; }
+
+        /* Admin table responsive */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Site view hidden when admin is active */
+        body.admin-mode .site-view { display: none; }
+        body.admin-mode .footer { display: none; }
+        body.admin-mode .admin-panel { display: block; }
+        body:not(.admin-mode) .admin-panel { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-content">
+            <a href="#" class="nav-logo" onclick="goHome()">
+                <svg viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="18" fill="#059669"/>
+                    <path d="M18 8L28 26H8L18 8Z" fill="#fff" opacity="0.9"/>
+                    <circle cx="18" cy="14" r="3" fill="#059669"/>
+                </svg>
+                <span>Visit Kuningan</span>
+            </a>
+            <div class="nav-stats">
+                <div class="stat-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span>Kuningan, Jawa Barat</span>
+                </div>
+                <div class="stat-badge" id="favCount">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span>0 Favorit</span>
+                </div>
+                <button class="admin-btn" id="navAdminBtn" onclick="handleAdminClick()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span id="navAdminText">Admin</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Confirm Dialog -->
+    <div class="confirm-overlay" id="confirmOverlay">
+        <div class="confirm-box">
+            <div class="confirm-icon">⚠️</div>
+            <h3 id="confirmTitle">Konfirmasi</h3>
+            <p id="confirmMessage">Apakah Anda yakin?</p>
+            <div class="confirm-actions">
+                <button class="btn-confirm-no" onclick="closeConfirm()">Batal</button>
+                <button class="btn-confirm-yes" id="confirmYesBtn">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site View -->
+    <div class="site-view" id="siteView">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-bg">
+                <div class="float-shape"></div>
+                <div class="float-shape"></div>
+                <div class="float-shape"></div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge">🌿 Kabupaten Kuningan, Jawa Barat</div>
+                <h1>Jelajahi Keindahan<br><span>Wisata Alam Kuningan</span></h1>
+                <p>Temukan pesona alam yang menakjubkan dari air terjun megah, danau serene, hingga puncak gunung yang memukau di Kuningan, Jawa Barat.</p>
+                <div class="hero-search">
+                    <input type="text" id="searchInput" placeholder="Cari destinasi wisata alam..." autocomplete="off">
+                    <button onclick="performSearch()">🔍 Cari</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter -->
+        <section class="filter-section">
+            <div class="filter-bar">
+                <span class="filter-label">Kategori:</span>
+                <button class="filter-btn active" data-filter="semua" onclick="filterCards('semua', this)">Semua</button>
+                <button class="filter-btn" data-filter="air-terjun" onclick="filterCards('air-terjun', this)"> Air Terjun</button>
+                <button class="filter-btn" data-filter="situ" onclick="filterCards('situ', this)">️ Situ / Danau</button>
+                <button class="filter-btn" data-filter="gunung" onclick="filterCards('gunung', this)">️ Gunung</button>
+                <button class="filter-btn" data-filter="pemandian" onclick="filterCards('pemandian', this)">️ Pemandian</button>
+                <button class="filter-btn" data-filter="perkebunan" onclick="filterCards('perkebunan', this)">🌿 Perkebunan</button>
+                <div style="flex:1"></div>
+                <div class="sort-wrapper">
+                    <button class="sort-btn" onclick="toggleSort()">
+                        Sortir
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="sort-dropdown" id="sortDropdown">
+                        <button class="sort-option" onclick="sortCards('default')">Default</button>
+                        <button class="sort-option" onclick="sortCards('rating')">⭐ Rating Tertinggi</button>
+                        <button class="sort-option" onclick="sortCards('price-low')">💰 Harga Terendah</button>
+                        <button class="sort-option" onclick="sortCards('price-high')">💰 Harga Tertinggi</button>
+                        <button class="sort-option" onclick="sortCards('name')">🔤 A-Z</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="section-header">
+                <h2 class="section-title" id="sectionTitle">🗺️ Semua Destinasi</h2>
+                <span class="result-count" id="resultCount"></span>
+            </div>
+            <div class="card-grid" id="cardGrid"></div>
+            <div class="no-results" id="noResults">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <h3>Tidak Ada Hasil</h3>
+                <p>Coba ubah kata kunci atau filter pencarian Anda.</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <h3>🌿 Visit Kuningan</h3>
+                <p>Jelajahi keindahan alam Kuningan, Jawa Barat. Pesona wisata alam yang tak terlupakan.</p>
+                <div class="footer-links">
+                    <a href="#">Tentang Kami</a>
+                    <a href="#">Kontak</a>
+                    <a href="#">Kebijakan Privasi</a>
+                    <a href="#">Syarat & Ketentuan</a>
+                </div>
+                <p style="margin-top: 24px; font-size: 0.82rem; opacity: 0.6;">© 2024 Visit Kuningan. Dibuat dengan ❤️ untuk Jawa Barat.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>🛡️ Panel <span>Admin</span></h2>
+            <div class="admin-actions">
+                <button class="btn-admin btn-view-site" onclick="goHome()">🌐 Lihat Situs</button>
+                <button class="btn-admin btn-add" onclick="openFormModal()">➕ Tambah Wisata</button>
+                <button class="btn-admin btn-logout" onclick="logoutAdmin()">🚪 Logout</button>
+            </div>
+        </div>
+
+        <div class="admin-stats" id="adminStats"></div>
+
+        <div class="admin-table-wrapper">
+            <div class="admin-table-header">
+                <h3>📋 Daftar Wisata Alam</h3>
+                <input type="text" class="admin-table-search" id="adminSearch" placeholder="Cari wisata..." oninput="renderAdminTable()">
+            </div>
+            <div class="table-responsive">
+                <table class="admin-table" id="adminTable">
+                    <thead>
+                        <tr>
+                            <th>Gambar</th>
+                            <th>Nama</th>
+                            <th>Kategori</th>
+                            <th>Lokasi</th>
+                            <th>Harga</th>
+                            <th>Rating</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <div class="login-icon">🔐</div>
+            <h3>Login Admin</h3>
+            <p>Masukkan password untuk mengakses panel admin</p>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter')attemptLogin()">
+                <div class="login-error" id="loginError">❌ Password salah!</div>
+            </div>
+            <button class="btn-login" onclick="attemptLogin()">Masuk</button>
+            <p style="margin-top: 16px; font-size: 0.82rem; color: var(--text-light); cursor: pointer;" onclick="closeLoginModal()">Batal</p>
+        </div>
+    </div>
+
+    <!-- Form Modal (Add/Edit) -->
+    <div class="form-modal" id="formModal">
+        <div class="form-content">
+            <div class="form-header">
+                <h3 id="formTitle">Tambah Wisata Baru</h3>
+                <button class="form-close" onclick="closeFormModal()">✕</button>
+            </div>
+            <div class="form-body">
+                <input type="hidden" id="formId">
+
+                <div class="form-group">
+                    <label>Nama Destinasi *</label>
+                    <input type="text" id="formName" placeholder="Contoh: Curug Putri" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategori *</label>
+                        <select id="formCategory">
+                            <option value="air-terjun"> Air Terjun</option>
+                            <option value="situ">🏞️ Situ / Danau</option>
+                            <option value="gunung">⛰️ Gunung</option>
+                            <option value="pemandian">♨️ Pemandian</option>
+                            <option value="perkebunan">🌿 Perkebunan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Lokasi *</label>
+                        <input type="text" id="formLocation" placeholder="Contoh: Kawungsari, Cilimus">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>URL Gambar *</label>
+                    <input type="text" id="formImage" placeholder="https://example.com/image.jpg" oninput="previewImage()">
+                    <p class="hint">Masukkan URL gambar atau upload gambar baru</p>
+                    <div style="margin-top: 8px;">
+                        <label class="btn-admin btn-view-site" style="display: inline-flex; cursor: pointer; font-size: 0.82rem; padding: 6px 14px;">
+                            📁 Upload Gambar
+                            <input type="file" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                        </label>
+                    </div>
+                    <div class="image-preview" id="imagePreview">
+                        <img id="imagePreviewImg" src="" alt="Preview">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi Singkat *</label>
+                    <textarea id="formDescription" placeholder="Deskripsi singkat yang ditampilkan di kartu..." rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi Lengkap *</label>
+                    <textarea id="formFullDescription" placeholder="Deskripsi lengkap untuk halaman detail..." rows="5"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Harga Tiket (Rp) *</label>
+                        <input type="number" id="formPrice" placeholder="10000" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Rating (1-5) *</label>
+                        <input type="number" id="formRating" placeholder="4.5" min="1" max="5" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Jarak dari Kota Kuningan</label>
+                        <input type="text" id="formDistance" placeholder="Contoh: 12 km dari Kota Kuningan">
+                    </div>
+                    <div class="form-group">
+                        <label>Jam Operasional</label>
+                        <input type="text" id="formHours" placeholder="Contoh: 07:00 - 17:00 WIB">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (tekan Enter untuk menambah)</label>
+                    <div class="tags-input-wrapper" id="tagsWrapper" onclick="document.getElementById('tagInput').focus()">
+                        <input type="text" id="tagInput" placeholder="Ketik tag lalu Enter...">
+                    </div>
+                    <p class="hint">Contoh: Hiking, Fotografi, Camping</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Fasilitas (tekan Enter untuk menambah)</label>
+                    <div class="tags-input-wrapper" id="facilitiesWrapper" onclick="document.getElementById('facilityInput').focus()">
+                        <input type="text" id="facilityInput" placeholder="Ketik fasilitas lalu Enter...">
+                    </div>
+                    <p class="hint">Contoh: Area Parkir, Toilet, Warung Makan</p>
+                </div>
+            </div>
+            <div class="form-footer">
+                <button class="btn-cancel" onclick="closeFormModal()">Batal</button>
+                <button class="btn-save" onclick="saveForm()">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" id="modal" onclick="event.stopPropagation()">
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="">
+                <div class="modal-image-overlay"></div>
+                <button class="modal-close" onclick="closeModalForce()">✕</button>
+            </div>
+            <div class="modal-body">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <div class="modal-location" id="modalLocation">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    <span id="modalLocationText"></span>
+                </div>
+                <p class="modal-description" id="modalDescription"></p>
+                <div class="modal-info-grid" id="modalInfoGrid"></div>
+                <div class="modal-facilities">
+                    <h3>🏗️ Fasilitas</h3>
+                    <div class="facility-list" id="modalFacilities"></div>
+                </div>
+                <div class="modal-action">
+                    <button class="btn-primary" onclick="handleVisit()">📍 Lihat di Peta</button>
+                    <button class="btn-secondary" id="modalFavBtn" onclick="toggleModalFavorite()">❤️ Favorit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <script>
+        // =================== DEFAULT DATA ===================
+        const defaultWisataData = [
+            {
+                id: 1,
+                name: "Taman Nasional Gunung Ciremai",
+                category: "gunung",
+                categoryLabel: "Gunung",
+                location: "Cikakak, Cigugur, Kuningan",
+                description: "Taman Nasional Gunung Ciremai merupakan kawasan konservasi dengan puncak tertinggi di Jawa Barat setinggi 3.078 mdpl.",
+                fullDescription: "Taman Nasional Gunung Ciremai (TNGC) merupakan kawasan pelestarian alam dengan luas sekitar 15.500 hektar yang meliputi wilayah Kabupaten Kuningan dan Majalengka. Gunung Ciremai menjadi gunung tertinggi di Jawa Barat dengan ketinggian 3.078 mdpl. Kawasan ini memiliki ekosistem yang sangat beragam mulai dari hutan dataran rendah hingga vegetasi sub-alpin di puncak.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Mount_Ciremai.jpg/800px-Mount_Ciremai.jpg",
+                rating: 4.8,
+                price: 15000,
+                priceLabel: "Rp 15.000",
+                tags: ["Hiking", "Camping", "Panorama"],
+                facilities: ["Jalur Pendakian", "Camping Ground", "Pos Pendakian", "Pemandu", "Toilet", "Area Parkir"],
+                distance: "12 km dari Kota Kuningan",
+                hours: "06:00 - 17:00 WIB"
+            },
+            {
+                id: 2,
+                name: "Curug Putri",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Kawungsari, Cilimus, Kuningan",
+                description: "Air terjun setinggi 30 meter yang tersembunyi di tengah hutan tropis dengan kolam alami yang jernih.",
+                fullDescription: "Curug Putri merupakan salah satu air terjun terindah di Kabupaten Kuningan yang terletak di kawasan Desa Kawungsari. Air terjun ini memiliki ketinggian sekitar 30 meter dengan debit air yang deras, terutama pada musim hujan. Di bawah air terjun terdapat kolam alami yang sangat jernih dan menyegarkan, cocok untuk berenang.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Waterfall_in_tropical_forest.jpg/800px-Waterfall_in_tropical_forest.jpg",
+                rating: 4.6,
+                price: 10000,
+                priceLabel: "Rp 10.000",
+                tags: ["Berenang", "Fotografi", "Piknik"],
+                facilities: ["Area Parkir", "Warung Makan", "Toilet", "Gazebo", "Jalan Setapak"],
+                distance: "8 km dari Kota Kuningan",
+                hours: "07:00 - 17:00 WIB"
+            },
+            {
+                id: 3,
+                name: "Telaga Remis",
+                category: "situ",
+                categoryLabel: "Situ / Danau",
+                location: "Mandirancan, Kuningan",
+                description: "Danau alami yang dikelilingi perbukitan hijau dengan air yang sangat jernih dan jembatan kayu yang ikonik.",
+                fullDescription: "Telaga Remis merupakan danau alami yang terletak di kawasan Mandirancan, Kuningan. Danau ini memiliki air yang sangat jernih dengan warna kebiruan yang memesona, dikelilingi oleh perbukitan hijau yang indah. Terdapat jembatan kayu lengkung yang menjadi spot foto favorit pengunjung. Berbagai aktivitas wisata air tersedia seperti berperahu, memancing, dan berenang.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Lake_with_mountains.jpg/800px-Lake_with_mountains.jpg",
+                rating: 4.7,
+                price: 12000,
+                priceLabel: "Rp 12.000",
+                tags: ["Berperahu", "Fotografi", "Camping"],
+                facilities: ["Area Parkir", "Warung Makan", "Toilet", "Sewa Perahu", "Gazebo", "Jembatan Kayu"],
+                distance: "20 km dari Kota Kuningan",
+                hours: "06:00 - 18:00 WIB"
+            },
+            {
+                id: 4,
+                name: "Situ Cicerem",
+                category: "situ",
+                categoryLabel: "Situ / Danau",
+                location: "Luragung, Kuningan",
+                description: "Danau tenang yang dikelilingi bukit-bukit hijau dengan pemandangan yang memukau untuk memancing dan piknik.",
+                fullDescription: "Situ Cicerem adalah danau alami yang terletak di Kecamatan Luragung, Kabupaten Kuningan. Danau ini dikelilingi oleh perbukitan hijau yang menciptakan panorama alam yang sangat indah. Air danau yang tenang dan jernih menjadi tempat ideal untuk memancing dan piknik.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Calm_lake_reflection.jpg/800px-Calm_lake_reflection.jpg",
+                rating: 4.5,
+                price: 8000,
+                priceLabel: "Rp 8.000",
+                tags: ["Memancing", "Piknik", "Kemping"],
+                facilities: ["Area Parkir", "Warung Makan", "Toilet", "Area Camping", "Pemancingan"],
+                distance: "25 km dari Kota Kuningan",
+                hours: "06:00 - 17:30 WIB"
+            },
+            {
+                id: 5,
+                name: "Curug Cimandiri",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Cigugur, Kuningan",
+                description: "Air terjun tinggi yang menjulang megah di tengah hutan lebat dengan aliran air yang deras dan suasana asri.",
+                fullDescription: "Curug Cimandiri merupakan air terjun spektakuler yang terletak di kawasan hutan Cigugur, Kuningan. Air terjun ini memiliki ketinggian yang cukup tinggi dengan aliran air yang deras dan menggelegar. Dikelilingi oleh hutan tropis yang masih alami dan lebat, curug ini menawarkan pengalaman wisata alam yang autentik.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Tall_waterfall.jpg/800px-Tall_waterfall.jpg",
+                rating: 4.5,
+                price: 10000,
+                priceLabel: "Rp 10.000",
+                tags: ["Trekking", "Fotografi", "Alam Liar"],
+                facilities: ["Jalur Setapak", "Area Parkir", "Warung Kecil", "Toilet"],
+                distance: "15 km dari Kota Kuningan",
+                hours: "07:00 - 16:00 WIB"
+            },
+            {
+                id: 6,
+                name: "Pemandian Air Panas Cibulan",
+                category: "pemandian",
+                categoryLabel: "Pemandian",
+                location: "Manis Kidul, Jalaksana, Kuningan",
+                description: "Kolam air panas alami yang dipercaya memiliki khasiat penyembuhan dengan suasana yang sangat menenangkan.",
+                fullDescription: "Pemandian Air Panas Cibulan merupakan salah satu destinasi wisata pemandian air panas paling terkenal di Kuningan. Air panas di sini berasal dari sumber alami yang mengalir dari dalam tanah dan dipercaya memiliki khasiat terapeutik untuk kesehatan kulit dan sendi. Terdapat beberapa kolam dengan suhu berbeda yang bisa dipilih pengunjung.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Hot_spring_pool.jpg/800px-Hot_spring_pool.jpg",
+                rating: 4.6,
+                price: 20000,
+                priceLabel: "Rp 20.000",
+                tags: ["Relaksasi", "Kesehatan", "Keluarga"],
+                facilities: ["Kolam Air Panas", "Kolam Renang", "Area Parkir", "Warung Makan", "Toilet", "Gazebo", "Musholla"],
+                distance: "10 km dari Kota Kuningan",
+                hours: "07:00 - 17:00 WIB"
+            },
+            {
+                id: 7,
+                name: "Kebun Teh Pasawahan",
+                category: "perkebunan",
+                categoryLabel: "Perkebunan",
+                location: "Pasawahan, Kuningan",
+                description: "Hamparan kebun teh yang membentang indah di lereng bukit dengan udara sejuk pegunungan yang memanjakan mata.",
+                fullDescription: "Kebun Teh Pasawahan merupakan hamparan perkebunan teh yang terletak di lereng bukit dengan ketinggian cukup tinggi. Tanaman teh yang ditanam secara rapi menciptakan panorama hijau yang memukau, terutama saat kabut tipis menyelimuti kawasan pada pagi hari. Pengunjung bisa berjalan-jalan di antara barisan tanaman teh sambil menikmati udara pegunungan yang sejuk.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Tea_plantation.jpg/800px-Tea_plantation.jpg",
+                rating: 4.7,
+                price: 5000,
+                priceLabel: "Rp 5.000",
+                tags: ["Fotografi", "Udara Segar", "Relaksasi"],
+                facilities: ["Jalan Setapak", "Area Parkir", "Warung Teh", "Spot Foto", "Toilet"],
+                distance: "18 km dari Kota Kuningan",
+                hours: "06:00 - 17:00 WIB"
+            },
+            {
+                id: 8,
+                name: "Curug Landung",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Cigugur, Kuningan",
+                description: "Air terjun bertingkat yang mengalir melewati bebatuan dengan kolam alami di bawahnya untuk trekking.",
+                fullDescription: "Curug Landung merupakan air terjun bertingkat yang terletak di kawasan Cigugur, Kuningan. Air terjun ini memiliki karakteristik unik dengan aliran air yang melewati beberapa tingkat bebatuan sebelum jatuh ke kolam alami di bawahnya. Kawasan sekitar curug masih sangat alami dengan vegetasi hutan tropis yang lebat.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Multi-tier_waterfall.jpg/800px-Multi-tier_waterfall.jpg",
+                rating: 4.4,
+                price: 8000,
+                priceLabel: "Rp 8.000",
+                tags: ["Trekking", "Alam Liar", "Fotografi"],
+                facilities: ["Jalur Setapak", "Area Parkir", "Warung Kecil", "Toilet"],
+                distance: "16 km dari Kota Kuningan",
+                hours: "07:00 - 16:00 WIB"
+            },
+            {
+                id: 9,
+                name: "Curug Ogo",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Cimahi, Kuningan",
+                description: "Air terjun tersembunyi yang mengalir deras ke kolam alami berwarna hijau toska di tengah hutan lebat.",
+                fullDescription: "Curug Ogo merupakan air terjun tersembunyi yang terletak di kawasan Kecamatan Cimahi, Kuningan. Air terjun ini mengalir deras dari ketinggian ke kolam alami yang memiliki warna hijau toska yang sangat indah. Kawasan sekitar curug masih sangat alami dengan hutan tropis yang lebat dan belum banyak tersentuh oleh pembangunan.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Hidden_waterfall.jpg/800px-Hidden_waterfall.jpg",
+                rating: 4.5,
+                price: 7000,
+                priceLabel: "Rp 7.000",
+                tags: ["Petualangan", "Fotografi", "Berenang"],
+                facilities: ["Jalur Setapak", "Area Parkir", "Warung Kecil"],
+                distance: "22 km dari Kota Kuningan",
+                hours: "07:00 - 16:00 WIB"
+            },
+            {
+                id: 10,
+                name: "Curug Cilengkrang",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Cigugur, Kuningan",
+                description: "Air terjun yang mengalir ke kolam berwarna biru kehijauan yang jernih dikelilingi batu-batu berlumut.",
+                fullDescription: "Curug Cilengkrang merupakan air terjun yang terletak di kawasan Cigugur, Kuningan. Air terjun ini mengalir ke kolam alami yang memiliki warna biru kehijauan yang sangat jernih dan menyegarkan. Kawasan sekitar curug dipenuhi oleh batu-batu besar berlumut dan tumbuhan tropis yang menciptakan suasana yang sangat asri dan alami.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Clear_water_waterfall.jpg/800px-Clear_water_waterfall.jpg",
+                rating: 4.4,
+                price: 8000,
+                priceLabel: "Rp 8.000",
+                tags: ["Berenang", "Piknik", "Fotografi"],
+                facilities: ["Area Parkir", "Warung Kecil", "Toilet", "Area Piknik"],
+                distance: "17 km dari Kota Kuningan",
+                hours: "07:00 - 16:30 WIB"
+            },
+            {
+                id: 11,
+                name: "Situ Lamping",
+                category: "situ",
+                categoryLabel: "Situ / Danau",
+                location: "Cigugur, Kuningan",
+                description: "Danau kecil yang tenang dengan pemandangan perbukitan yang memukau untuk menikmati ketenangan alam.",
+                fullDescription: "Situ Lamping merupakan danau kecil yang terletak di kawasan Cigugur, Kuningan. Danau ini memiliki air yang tenang dan jernih, dikelilingi oleh perbukitan hijau dan pepohonan yang rindang. Suasana di sekitar Situ Lamping sangat tenang dan damai, menjadikannya tempat ideal untuk melepaskan penat dari kehidupan kota.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Small_lake_forest.jpg/800px-Small_lake_forest.jpg",
+                rating: 4.3,
+                price: 5000,
+                priceLabel: "Rp 5.000",
+                tags: ["Relaksasi", "Fotografi", "Piknik"],
+                facilities: ["Area Parkir", "Warung Kecil", "Toilet", "Area Piknik"],
+                distance: "14 km dari Kota Kuningan",
+                hours: "06:00 - 17:00 WIB"
+            },
+            {
+                id: 12,
+                name: "Curug Cimahi",
+                category: "air-terjun",
+                categoryLabel: "Air Terjun",
+                location: "Cimahi, Kuningan",
+                description: "Air terjun dengan dua tingkat yang mengalir melewati tebing bebatuan dengan pemandangan spektakuler.",
+                fullDescription: "Curug Cimahi merupakan air terjun bertingkat yang terletak di Kecamatan Cimahi, Kuningan. Air terjun ini memiliki dua tingkat aliran yang mengalir melewati tebing bebatuan yang curam. Di bawah air terjun terdapat kolam alami yang luas dan dalam, cocok untuk berenang dan bermain air. Kawasan sekitar curug masih sangat alami dengan hutan tropis yang rindang.",
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Two_tier_waterfall.jpg/800px-Two_tier_waterfall.jpg",
+                rating: 4.6,
+                price: 10000,
+                priceLabel: "Rp 10.000",
+                tags: ["Berenang", "Fotografi", "Petualangan"],
+                facilities: ["Area Parkir", "Warung Makan", "Toilet", "Gazebo", "Jalur Setapak"],
+                distance: "22 km dari Kota Kuningan",
+                hours: "07:00 - 16:00 WIB"
+            }
+        ];
+
+        // =================== STATE ===================
+        let wisataData = [];
+        let favorites = new Set();
+        let currentFilter = 'semua';
+        let currentSort = 'default';
+        let currentModalId = null;
+        let isAdminLoggedIn = false;
+        let formTags = [];
+        let formFacilities = [];
+        let editId = null;
+
+        // =================== INIT ===================
+        function init() {
+            loadData();
+            renderCards(wisataData);
+            setupEventListeners();
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('wisataKuninganData');
+            if (saved) {
+                wisataData = JSON.parse(saved);
+            } else {
+                wisataData = JSON.parse(JSON.stringify(defaultWisataData));
+                saveData();
+            }
+            const savedFavs = localStorage.getItem('wisataKuninganFavs');
+            if (savedFavs) {
+                favorites = new Set(JSON.parse(savedFavs));
+                updateFavCount();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('wisataKuninganData', JSON.stringify(wisataData));
+        }
+
+        function saveFavs() {
+            localStorage.setItem('wisataKuninganFavs', JSON.stringify([...favorites]));
+        }
+
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            let searchTimeout;
+            searchInput.addEventListener('input', () => {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => performSearch(), 300);
+            });
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                const scrollTop = document.getElementById('scrollTop');
+                if (window.scrollY > 50) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+                if (window.scrollY > 400) scrollTop.classList.add('visible');
+                else scrollTop.classList.remove('visible');
+            });
+
+            document.addEventListener('click', (e) => {
+                const sortWrapper = document.querySelector('.sort-wrapper');
+                if (sortWrapper && !sortWrapper.contains(e.target)) {
+                    const sd = document.getElementById('sortDropdown');
+                    if (sd) sd.classList.remove('active');
+                }
+            });
+
+            // Tags input
+            document.getElementById('tagInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = this.value.trim();
+                    if (val && !formTags.includes(val)) {
+                        formTags.push(val);
+                        renderTags();
+                    }
+                    this.value = '';
+                }
+            });
+
+            // Facilities input
+            document.getElementById('facilityInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const val = this.value.trim();
+                    if (val && !formFacilities.includes(val)) {
+                        formFacilities.push(val);
+                        renderFacilities();
+                    }
+                    this.value = '';
+                }
+            });
+
+            // Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModalForce();
+                    closeFormModal();
+                    closeLoginModal();
+                    closeConfirm();
+                }
+            });
+        }
+
+        // =================== RENDER CARDS ===================
+        function renderCards(data) {
+            const grid = document.getElementById('cardGrid');
+            const noResults = document.getElementById('noResults');
+            const resultCount = document.getElementById('resultCount');
+
+            if (!grid) return;
+
+            if (data.length === 0) {
+                grid.innerHTML = '';
+                noResults.classList.add('visible');
+                resultCount.textContent = '0 destinasi ditemukan';
+                return;
+            }
+
+            noResults.classList.remove('visible');
+            resultCount.textContent = `${data.length} destinasi ditemukan`;
+
+            grid.innerHTML = data.map((item, index) => `
+                <div class="tourism-card" style="animation-delay: ${index * 0.08}s" onclick="openModal(${item.id})">
+                    <div class="card-image">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23d1fae5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23059669%22%3E${encodeURIComponent(item.name)}%3C/text%3E%3C/svg%3E'">
+                        <div class="card-image-overlay"></div>
+                        <span class="card-category cat-${item.category}">${item.categoryLabel}</span>
+                        <button class="card-favorite ${favorites.has(item.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${item.id}, this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="${favorites.has(item.id) ? '#ef4444' : 'none'}" stroke="${favorites.has(item.id) ? '#ef4444' : '#fff'}" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </button>
+                        <div class="card-rating">
+                            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            ${item.rating}
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="card-location">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            ${item.location}
+                        </div>
+                        <p class="card-description">${item.description}</p>
+                        <div class="card-tags">
+                            ${item.tags.map(tag => `<span class="card-tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="card-footer">
+                            <span class="card-price">${item.priceLabel} <small>/orang</small></span>
+                            <button class="card-btn" onclick="event.stopPropagation(); openModal(${item.id})">Detail →</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =================== SEARCH & FILTER ===================
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = getFilteredData(query, currentFilter);
+            filtered = applySorting(filtered);
+            renderCards(filtered);
+            updateSectionTitle(query, currentFilter);
+        }
+
+        function filterCards(category, btn) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = getFilteredData(query, category);
+            filtered = applySorting(filtered);
+            renderCards(filtered);
+            updateSectionTitle(query, category);
+        }
+
+        function getFilteredData(query, category) {
+            let filtered = [...wisataData];
+            if (category !== 'semua') {
+                filtered = filtered.filter(item => item.category === category);
+            }
+            if (query) {
+                filtered = filtered.filter(item =>
+                    item.name.toLowerCase().includes(query) ||
+                    item.description.toLowerCase().includes(query) ||
+                    item.location.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query) ||
+                    (item.tags && item.tags.some(tag => tag.toLowerCase().includes(query)))
+                );
+            }
+            return filtered;
+        }
+
+        function updateSectionTitle(query, category) {
+            const title = document.getElementById('sectionTitle');
+            const catLabels = {
+                'semua': '🗺️ Semua Destinasi',
+                'air-terjun': '💧 Air Terjun',
+                'situ': '🏞️ Situ / Danau',
+                'gunung': '⛰️ Gunung',
+                'pemandian': '♨️ Pemandian',
+                'perkebunan': '🌿 Perkebunan'
+            };
+            if (query) {
+                title.textContent = `🔍 Hasil Pencarian: "${query}"`;
+            } else {
+                title.textContent = catLabels[category] || '🗺️ Semua Destinasi';
+            }
+        }
+
+        function toggleSort() {
+            document.getElementById('sortDropdown').classList.toggle('active');
+        }
+
+        function sortCards(sortType) {
+            currentSort = sortType;
+            document.getElementById('sortDropdown').classList.remove('active');
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
+            let filtered = getFilteredData(query, currentFilter);
+            filtered = applySorting(filtered);
+            renderCards(filtered);
+        }
+
+        function applySorting(data) {
+            const sorted = [...data];
+            switch (currentSort) {
+                case 'rating': sorted.sort((a, b) => b.rating - a.rating); break;
+                case 'price-low': sorted.sort((a, b) => a.price - b.price); break;
+                case 'price-high': sorted.sort((a, b) => b.price - a.price); break;
+                case 'name': sorted.sort((a, b) => a.name.localeCompare(b.name)); break;
+            }
+            return sorted;
+        }
+
+        // =================== FAVORITES ===================
+        function toggleFavorite(id, btn) {
+            if (favorites.has(id)) {
+                favorites.delete(id);
+                btn.classList.remove('active');
+                btn.querySelector('svg').setAttribute('fill', 'none');
+                btn.querySelector('svg').setAttribute('stroke', '#fff');
+            } else {
+                favorites.add(id);
+                btn.classList.add('active');
+                btn.querySelector('svg').setAttribute('fill', '#ef4444');
+                btn.querySelector('svg').setAttribute('stroke', '#ef4444');
+                btn.style.transform = 'scale(1.3)';
+                setTimeout(() => btn.style.transform = '', 200);
+            }
+            updateFavCount();
+            saveFavs();
+        }
+
+        function updateFavCount() {
+            const el = document.getElementById('favCount');
+            el.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>${favorites.size} Favorit</span>
+            `;
+        }
+
+        // =================== MODAL ===================
+        function openModal(id) {
+            const item = wisataData.find(d => d.id === id);
+            if (!item) return;
+            currentModalId = id;
+
+            document.getElementById('modalImage').src = item.image;
+            document.getElementById('modalImage').alt = item.name;
+
+            const catEl = document.getElementById('modalCategory');
+            catEl.textContent = item.categoryLabel;
+            catEl.className = `modal-category cat-${item.category}`;
+
+            document.getElementById('modalTitle').textContent = item.name;
+            document.getElementById('modalLocationText').textContent = `${item.location} • ${item.distance}`;
+            document.getElementById('modalDescription').textContent = item.fullDescription;
+
+            document.getElementById('modalInfoGrid').innerHTML = `
+                <div class="modal-info-item"><div class="icon">⭐</div><div class="label">Rating</div><div class="value">${item.rating}/5.0</div></div>
+                <div class="modal-info-item"><div class="icon"></div><div class="label">Harga Tiket</div><div class="value">${item.priceLabel}</div></div>
+                <div class="modal-info-item"><div class="icon"></div><div class="label">Jarak</div><div class="value">${item.distance}</div></div>
+                <div class="modal-info-item"><div class="icon">🕐</div><div class="label">Jam Buka</div><div class="value">${item.hours}</div></div>
+            `;
+
+            document.getElementById('modalFacilities').innerHTML = (item.facilities || []).map(f =>
+                `<span class="facility-item">✓ ${f}</span>`
+            ).join('');
+
+            const favBtn = document.getElementById('modalFavBtn');
+            if (favorites.has(id)) {
+                favBtn.textContent = '💔 Hapus Favorit';
+                favBtn.style.background = '#fef2f2';
+                favBtn.style.borderColor = '#ef4444';
+                favBtn.style.color = '#ef4444';
+            } else {
+                favBtn.textContent = '❤️ Favorit';
+                favBtn.style.background = 'transparent';
+                favBtn.style.borderColor = 'var(--primary)';
+                favBtn.style.color = 'var(--primary)';
+            }
+
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event.target === document.getElementById('modalOverlay')) closeModalForce();
+        }
+
+        function closeModalForce() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+            currentModalId = null;
+        }
+
+        function toggleModalFavorite() {
+            if (!currentModalId) return;
+            if (favorites.has(currentModalId)) {
+                favorites.delete(currentModalId);
+            } else {
+                favorites.add(currentModalId);
+            }
+            updateFavCount();
+            saveFavs();
+            openModal(currentModalId);
+        }
+
+        function handleVisit() {
+            if (currentModalId) {
+                const item = wisataData.find(d => d.id === currentModalId);
+                if (item) {
+                    window.open(`https://www.google.com/maps/search/${encodeURIComponent(item.name + ', Kuningan, Jawa Barat')}`, '_blank');
+                }
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =================== ADMIN AUTH ===================
+        function handleAdminClick() {
+            if (isAdminLoggedIn) {
+                toggleAdminView();
+            } else {
+                showLoginModal();
+            }
+        }
+
+        function showLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').classList.remove('visible');
+            setTimeout(() => document.getElementById('loginPassword').focus(), 100);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function attemptLogin() {
+            const pwd = document.getElementById('loginPassword').value;
+            if (pwd === 'wisata2026') {
+                isAdminLoggedIn = true;
+                closeLoginModal();
+                updateAdminUI();
+                showToast('success', '✅', 'Login berhasil! Selamat datang, Admin.');
+                toggleAdminView();
+            } else {
+                document.getElementById('loginError').classList.add('visible');
+                document.getElementById('loginPassword').value = '';
+                document.getElementById('loginPassword').focus();
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.body.classList.remove('admin-mode');
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('navAdminText').textContent = 'Admin';
+            document.getElementById('navAdminBtn').classList.remove('logged-in');
+            showToast('success', '👋', 'Berhasil logout dari panel admin.');
+            renderCards(getFilteredData(document.getElementById('searchInput').value.toLowerCase().trim(), currentFilter));
+        }
+
+        function updateAdminUI() {
+            document.getElementById('navAdminText').textContent = '🛡️ Admin Panel';
+            document.getElementById('navAdminBtn').classList.add('logged-in');
+        }
+
+        function toggleAdminView() {
+            const isAdmin = document.body.classList.contains('admin-mode');
+            if (isAdmin) {
+                goHome();
+            } else {
+                document.body.classList.add('admin-mode');
+                document.getElementById('adminPanel').classList.add('active');
+                renderAdminStats();
+                renderAdminTable();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goHome() {
+            document.body.classList.remove('admin-mode');
+            document.getElementById('adminPanel').classList.remove('active');
+            renderCards(getFilteredData(document.getElementById('searchInput').value.toLowerCase().trim(), currentFilter));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =================== ADMIN STATS ===================
+        function renderAdminStats() {
+            const total = wisataData.length;
+            const cats = {};
+            wisataData.forEach(w => {
+                cats[w.category] = (cats[w.category] || 0) + 1;
+            });
+
+            const avgPrice = total > 0 ? Math.round(wisataData.reduce((sum, w) => sum + w.price, 0) / total) : 0;
+            const avgRating = total > 0 ? (wisataData.reduce((sum, w) => sum + w.rating, 0) / total).toFixed(1) : '0.0';
+
+            document.getElementById('adminStats').innerHTML = `
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon green">📍</div>
+                    <div class="admin-stat-info">
+                        <h4>${total}</h4>
+                        <p>Total Destinasi</p>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon blue">💰</div>
+                    <div class="admin-stat-info">
+                        <h4>Rp ${avgPrice.toLocaleString('id-ID')}</h4>
+                        <p>Rata-rata Harga</p>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon purple">⭐</div>
+                    <div class="admin-stat-info">
+                        <h4>${avgRating}</h4>
+                        <p>Rata-rata Rating</p>
+                    </div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon amber">📂</div>
+                    <div class="admin-stat-info">
+                        <h4>${Object.keys(cats).length}</h4>
+                        <p>Kategori</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // =================== ADMIN TABLE ===================
+        function renderAdminTable() {
+            const search = document.getElementById('adminSearch').value.toLowerCase().trim();
+            const tbody = document.getElementById('adminTableBody');
+            let data = [...wisataData];
+
+            if (search) {
+                data = data.filter(item =>
+                    item.name.toLowerCase().includes(search) ||
+                    item.location.toLowerCase().includes(search) ||
+                    item.categoryLabel.toLowerCase().includes(search)
+                );
+            }
+
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="table-empty">
+                            <p style="font-size: 2rem; margin-bottom: 8px;">📭</p>
+                            <p>Tidak ada data wisata</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = data.map(item => {
+                const catClass = `table-cat cat-${item.category}`;
+                return `
+                    <tr>
+                        <td><img class="table-thumb" src="${item.image}" alt="${item.name}" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2245%22%3E%3Crect fill=%22%23d1fae5%22 width=%2260%22 height=%2245%22/%3E%3C/svg%3E'"></td>
+                        <td class="table-name">${item.name}</td>
+                        <td><span class="${catClass}">${item.categoryLabel}</span></td>
+                        <td>${item.location}</td>
+                        <td style="font-weight:700; color: var(--primary);">${item.priceLabel}</td>
+                        <td>⭐ ${item.rating}</td>
+                        <td>
+                            <div class="table-actions">
+                                <button class="btn-edit" onclick="editItem(${item.id})">✏️ Edit</button>
+                                <button class="btn-duplicate" onclick="duplicateItem(${item.id})">📋 Duplikat</button>
+                                <button class="btn-delete" onclick="confirmDelete(${item.id})">🗑️ Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =================== ADMIN CRUD ===================
+        function openFormModal(id = null) {
+            editId = id;
+            formTags = [];
+            formFacilities = [];
+
+            if (id) {
+                const item = wisataData.find(d => d.id === id);
+                if (!item) return;
+                document.getElementById('formTitle').textContent = '✏️ Edit Wisata';
+                document.getElementById('formId').value = item.id;
+                document.getElementById('formName').value = item.name;
+                document.getElementById('formCategory').value = item.category;
+                document.getElementById('formLocation').value = item.location;
+                document.getElementById('formImage').value = item.image;
+                document.getElementById('formDescription').value = item.description;
+                document.getElementById('formFullDescription').value = item.fullDescription;
+                document.getElementById('formPrice').value = item.price;
+                document.getElementById('formRating').value = item.rating;
+                document.getElementById('formDistance').value = item.distance || '';
+                document.getElementById('formHours').value = item.hours || '';
+                formTags = [...(item.tags || [])];
+                formFacilities = [...(item.facilities || [])];
+            } else {
+                document.getElementById('formTitle').textContent = '➕ Tambah Wisata Baru';
+                document.getElementById('formId').value = '';
+                document.getElementById('formName').value = '';
+                document.getElementById('formCategory').value = 'air-terjun';
+                document.getElementById('formLocation').value = '';
+                document.getElementById('formImage').value = '';
+                document.getElementById('formDescription').value = '';
+                document.getElementById('formFullDescription').value = '';
+                document.getElementById('formPrice').value = '';
+                document.getElementById('formRating').value = '4.5';
+                document.getElementById('formDistance').value = '';
+                document.getElementById('formHours').value = '';
+            }
+
+            renderTags();
+            renderFacilities();
+            previewImage();
+
+            document.getElementById('formModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFormModal() {
+            document.getElementById('formModal').classList.remove('active');
+            document.body.style.overflow = '';
+            editId = null;
+            formTags = [];
+            formFacilities = [];
+        }
+
+        function editItem(id) {
+            openFormModal(id);
+        }
+
+        function saveForm() {
+            const name = document.getElementById('formName').value.trim();
+            const category = document.getElementById('formCategory').value;
+            const location = document.getElementById('formLocation').value.trim();
+            const image = document.getElementById('formImage').value.trim();
+            const description = document.getElementById('formDescription').value.trim();
+            const fullDescription = document.getElementById('formFullDescription').value.trim();
+            const price = parseInt(document.getElementById('formPrice').value) || 0;
+            const rating = parseFloat(document.getElementById('formRating').value) || 4.0;
+            const distance = document.getElementById('formDistance').value.trim();
+            const hours = document.getElementById('formHours').value.trim();
+
+            if (!name || !location || !description || !fullDescription) {
+                showToast('error', '❌', 'Harap isi semua field yang wajib (*)');
+                return;
+            }
+
+            const categoryLabels = {
+                'air-terjun': 'Air Terjun',
+                'situ': 'Situ / Danau',
+                'gunung': 'Gunung',
+                'pemandian': 'Pemandian',
+                'perkebunan': 'Perkebunan'
+            };
+
+            const priceLabel = `Rp ${price.toLocaleString('id-ID')}`;
+
+            const formData = {
+                name,
+                category,
+                categoryLabel: categoryLabels[category],
+                location,
+                image: image || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22%3E%3Crect fill=%22%23d1fae5%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 font-family=%22sans-serif%22 font-size=%2216%22 fill=%22%23059669%22%3ETidak+ada+gambar%3C/text%3E%3C/svg%3E',
+                description,
+                fullDescription,
+                price,
+                priceLabel,
+                rating: Math.min(5, Math.max(1, rating)),
+                distance: distance || '-',
+                hours: hours || '-',
+                tags: [...formTags],
+                facilities: [...formFacilities]
+            };
+
+            if (editId) {
+                const idx = wisataData.findIndex(d => d.id === editId);
+                if (idx !== -1) {
+                    wisataData[idx] = { ...wisataData[idx], ...formData };
+                    showToast('success', '✅', `Wisata "${name}" berhasil diperbarui!`);
+                }
+            } else {
+                const newId = wisataData.length > 0 ? Math.max(...wisataData.map(d => d.id)) + 1 : 1;
+                wisataData.push({ id: newId, ...formData });
+                showToast('success', '✅', `Wisata "${name}" berhasil ditambahkan!`);
+            }
+
+            saveData();
+            closeFormModal();
+            renderAdminStats();
+            renderAdminTable();
+            renderCards(getFilteredData(document.getElementById('searchInput').value.toLowerCase().trim(), currentFilter));
+        }
+
+        function duplicateItem(id) {
+            const item = wisataData.find(d => d.id === id);
+            if (!item) return;
+
+            const newId = Math.max(...wisataData.map(d => d.id)) + 1;
+            const newItem = {
+                ...JSON.parse(JSON.stringify(item)),
+                id: newId,
+                name: item.name + ' (Salinan)'
+            };
+            wisataData.push(newItem);
+            saveData();
+            renderAdminStats();
+            renderAdminTable();
+            renderCards(getFilteredData(document.getElementById('searchInput').value.toLowerCase().trim(), currentFilter));
+            showToast('success', '📋', `"${item.name}" berhasil diduplikat!`);
+        }
+
+        let pendingDeleteId = null;
+
+        function confirmDelete(id) {
+            const item = wisataData.find(d => d.id === id);
+            if (!item) return;
+
+            pendingDeleteId = id;
+            document.getElementById('confirmTitle').textContent = 'Hapus Wisata';
+            document.getElementById('confirmMessage').textContent = `Apakah Anda yakin ingin menghapus "${item.name}"? Tindakan ini tidak dapat dibatalkan.`;
+            document.getElementById('confirmYesBtn').onclick = () => deleteItem(id);
+            document.getElementById('confirmOverlay').classList.add('active');
+        }
+
+        function closeConfirm() {
+            document.getElementById('confirmOverlay').classList.remove('active');
+            pendingDeleteId = null;
+        }
+
+        function deleteItem(id) {
+            const item = wisataData.find(d => d.id === id);
+            if (!item) return;
+
+            wisataData = wisataData.filter(d => d.id !== id);
+            favorites.delete(id);
+            saveData();
+            saveFavs();
+            updateFavCount();
+            closeConfirm();
+            renderAdminStats();
+            renderAdminTable();
+            renderCards(getFilteredData(document.getElementById('searchInput').value.toLowerCase().trim(), currentFilter));
+            showToast('warning', '🗑️', `"${item.name}" berhasil dihapus!`);
+        }
+
+        // =================== TAGS & FACILITIES ===================
+        function renderTags() {
+            const wrapper = document.getElementById('tagsWrapper');
+            const input = document.getElementById('tagInput');
+            wrapper.querySelectorAll('.tag-chip').forEach(el => el.remove());
+            formTags.forEach((tag, idx) => {
+                const chip = document.createElement('span');
+                chip.className = 'tag-chip';
+                chip.innerHTML = `${tag} <span class="tag-remove" onclick="removeTag(${idx})">&times;</span>`;
+                wrapper.insertBefore(chip, input);
+            });
+        }
+
+        function removeTag(idx) {
+            formTags.splice(idx, 1);
+            renderTags();
+        }
+
+        function renderFacilities() {
+            const wrapper = document.getElementById('facilitiesWrapper');
+            const input = document.getElementById('facilityInput');
+            wrapper.querySelectorAll('.tag-chip').forEach(el => el.remove());
+            formFacilities.forEach((fac, idx) => {
+                const chip = document.createElement('span');
+                chip.className = 'tag-chip';
+                chip.innerHTML = `${fac} <span class="tag-remove" onclick="removeFacility(${idx})">&times;</span>`;
+                wrapper.insertBefore(chip, input);
+            });
+        }
+
+        function removeFacility(idx) {
+            formFacilities.splice(idx, 1);
+            renderFacilities();
+        }
+
+        // =================== IMAGE HANDLING ===================
+        function previewImage() {
+            const url = document.getElementById('formImage').value.trim();
+            const preview = document.getElementById('imagePreview');
+            const img = document.getElementById('imagePreviewImg');
+
+            if (url) {
+                img.src = url;
+                img.onerror = () => {
+                    preview.classList.remove('active');
+                };
+                img.onload = () => {
+                    preview.classList.add('active');
+                };
+            } else {
+                preview.classList.remove('active');
+            }
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('error', '❌', 'Ukuran gambar maksimal 5MB');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64 = e.target.result;
+                document.getElementById('formImage').value = base64;
+                previewImage();
+                showToast('success', '📸', 'Gambar berhasil diupload!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // =================== TOAST ===================
+        function showToast(type, icon, message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span class="toast-icon">${icon}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('removing');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // =================== INIT ===================
+        init();
+    </script>
+</body>
+</html>
+
